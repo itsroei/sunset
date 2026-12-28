@@ -1,0 +1,6 @@
+site/.env
+site/data/*
+!site/data/.htaccess
+sunset.zip
+node_modules/
+__pycache__/

@@ -1,0 +1,32 @@
+{
+  "models": {
+    "ecmwf_ifs025": [
+      "המרכז האירופי",
+      "ECMWF, מרכז משותף לעשרות מדינות"
+    ],
+    "ecmwf_aifs025_single": [
+      "המרכז האירופי, מודל AI",
+      "ECMWF, לומד ממזג אוויר של עשרות שנים"
+    ],
+    "icon_seamless": [
+      "גרמניה",
+      "שירות מזג האוויר הגרמני, DWD"
+    ],
+    "ukmo_seamless": [
+      "בריטניה",
+      "Met Office"
+    ],
+    "meteofrance_seamless": [
+      "צרפת",
+      "Météo-France"
+    ],
+    "gfs_global": [
+      "ארצות הברית",
+      "NOAA"
+    ],
+    "jma_seamless": [
+      "יפן",
+      "הסוכנות המטאורולוגית של יפן, JMA"
+    ]
+  }
+}

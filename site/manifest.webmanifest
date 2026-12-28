@@ -1,0 +1,10 @@
+{
+  "name": "מה השקיעה?", "short_name": "מה השקיעה?", "description": "כמה יפה תהיה השקיעה הערב, איפה שאתם.",
+  "lang": "he", "dir": "rtl", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#0e1228", "theme_color": "#1b2145",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

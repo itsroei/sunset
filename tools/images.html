@@ -1,0 +1,14 @@
+<meta charset=utf-8><link rel=stylesheet href="/assets/style.css"><script type=module>
+import {createSky} from '/assets/sky.js';
+const S=[{low:.85,mid:.6,high:.3,glow:.06,haze:.35},{low:0,mid:0,high:.03,glow:.88,haze:.12},{low:.02,mid:.1,high:.3,glow:.85,haze:.12},{low:0,mid:.28,high:.52,glow:1,haze:.08},{low:0,mid:.42,high:.66,glow:1,haze:.04}], EL=[1,.9,-1,-1.9,-3.1];
+const V=['אפשר לוותר','שקיעה רגועה','שקיעה יפה','שווה לצאת','ערב נדיר'];
+await Promise.all([document.fonts.load('90px Suez','ש'),document.fonts.load('600 40px Assistant','ש')]);
+const g=document.createElement('canvas'),k=createSky(g,{preserve:true}),out={};
+const put=(name,w,h,draw,q=.86)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);out[name]=c.toDataURL(name.endsWith('png')?'image/png':'image/jpeg',q)};
+const sky=(i,w,h,hz,o={})=>{g.width=w;g.height=h;k.draw({...S[i],el:EL[i],sunX:0,horizon:hz,time:14,...o});return g};
+S.forEach((_,i)=>{put(`l${i+1}.jpg`,240,240,(x,w,h)=>x.drawImage(sky(i,w,h,.34),0,0));
+ put(`og-${i+1}.jpg`,1200,630,(x,w,h)=>{x.drawImage(sky(i,w,h,.42),0,0);const s=x.createLinearGradient(0,h*.5,0,h);s.addColorStop(0,'rgb(14 18 40/0)');s.addColorStop(1,'rgb(14 18 40/.85)');x.fillStyle=s;x.fillRect(0,0,w,h);x.direction='rtl';x.textAlign='center';x.fillStyle='#fff4e4';x.font='400 132px Suez';x.fillText(V[i],w/2,h-108);x.font='600 40px Assistant';x.globalAlpha=.85;x.fillText('מה השקיעה?',w/2,h-42)},.82)});
+const icon=(n,s,pad)=>put(n,s,s,(x)=>{const u=s/100,c=x.createLinearGradient(0,0,0,s*.6);[['#2b376d',0],['#7c5c93',.38],['#e2645f',.75],['#ff8f3f',1]].forEach(([a,b])=>c.addColorStop(b,a));x.fillStyle=c;x.fillRect(0,0,s,s*.6);x.fillStyle='#161b3c';x.fillRect(0,s*.6,s,s*.4);const r=(pad?20:25)*u;x.fillStyle='#ffd06e';x.beginPath();x.arc(s/2,s*.6,r,Math.PI,0);x.fill();x.lineCap='round';x.strokeStyle='#ffb35c';x.lineWidth=(pad?3.6:4.4)*u;[[.86,8],[.58,15.5],[.3,23]].forEach(([f,d])=>{const y=s*.6+d*u*(pad?.8:1);x.beginPath();x.moveTo(s/2-r*f,y);x.lineTo(s/2+r*f,y);x.stroke()})});
+icon('icon-192.png',192);icon('icon-512.png',512);icon('icon-maskable-512.png',512,true);icon('apple-touch-icon.png',180);
+window.OUT=out;
+</script>
